@@ -121,6 +121,7 @@ main{padding-top:60px}
   <div class="g">Für alle</div>
   <a href="#allergene" data-r="a"><i class="dot"></i>Zutaten &amp; Allergene</a>
   <a href="#hygiene" data-r="a"><i class="dot"></i>Hygiene &amp; Kleidung</a>
+  <a href="#temperatur" data-r="a"><i class="dot"></i>Temperatur messen</a>
   <a href="#huette" data-r="a"><i class="dot"></i>Hütte &amp; Tagesende</a>
   <a href="#ausfall" data-r="a"><i class="dot"></i>Wenn du ausfällst</a>
   <a href="#spiele" data-r="a"><i class="dot"></i>Infos zu Quiz &amp; Spiel</a>
@@ -548,6 +549,108 @@ th{font:700 14px Archivo,sans-serif;color:var(--mute);background:var(--soft)}
   </div>
 </section>
 
+<style>
+#temperatur{--tm-btn:#d41212;--tm-oksoft:light-dark(#e3f5ea,#12301f);--tm-nosoft:light-dark(#ffe3e3,#3a1515);--tm-orgink:light-dark(#7a4a00,#ffc24d);--tm-ok:light-dark(#17703f,#6fd39a)}
+.tm-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:1.6em 0 .6em}
+.tm-head h3{margin:0}
+.tm-sync{border:1.5px solid var(--line);border-radius:99px;padding:4px 14px;min-height:40px;font:700 15px "Source Sans 3",sans-serif;background:var(--bg);color:var(--ink);cursor:pointer}
+.tm-sync.wait{background:var(--org);border-color:var(--org);color:#2a1a00}
+.tm-sync:focus-visible{outline:3px solid var(--org)}
+.tm-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.tm-card{border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg)}
+.tm-card .hd{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.tm-card .n{font:700 17px Archivo,sans-serif}
+.tm-badge{font:700 13px Archivo,sans-serif;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.tm-card p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.tm-card .big{font:800 24px Archivo,sans-serif;color:var(--ink)}
+.tm-card.ok{border-color:var(--tm-ok)}.tm-card.ok .tm-badge{background:var(--tm-oksoft);color:var(--tm-ok)}
+.tm-card.due{border-color:var(--org);background:var(--orgsoft)}.tm-card.due .tm-badge{background:var(--org);color:#2a1a00}
+.tm-card.bad{border-color:var(--tm-btn);background:var(--tm-nosoft)}.tm-card.bad .tm-badge{background:var(--tm-btn);color:#fff}
+.tm-card.idle .tm-badge{background:var(--line);color:var(--ink)}
+@keyframes tmpulse{50%{box-shadow:0 0 0 7px #ff272766}}
+.tm-card.late{animation:tmpulse 1.2s infinite}
+.tm-form{background:var(--soft);border-radius:16px;padding:16px;margin-top:14px}
+.tm-form fieldset{border:0;padding:0;margin:0 0 14px;min-width:0}
+.tm-form legend{font:700 16px Archivo,sans-serif;margin-bottom:6px;padding:0}
+.tm-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.tm-opts label{position:relative;display:block;margin:0}
+.tm-opts input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}
+.tm-opts span{display:flex;flex-direction:column;justify-content:center;min-height:54px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-weight:700;line-height:1.2}
+.tm-opts span small{font-weight:500;color:var(--mute);font-size:13px;margin-top:2px}
+.tm-opts input:checked+span{border-color:var(--tm-btn);background:var(--tm-btn);color:#fff}
+.tm-opts input:checked+span small{color:#fff}
+.tm-opts input:focus-visible+span{outline:3px solid var(--org);outline-offset:2px}
+.tm-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tm-temp{display:flex;align-items:center;gap:10px;flex:1 1 220px}
+.tm-temp input{flex:1;min-width:0;width:100%;font:800 32px Archivo,sans-serif;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);text-align:center}
+.tm-temp .u{font:800 24px Archivo,sans-serif}
+.tm-by{display:flex;align-items:center;gap:8px;flex:0 1 210px;font-weight:700}
+.tm-by input{width:7.5em;font:800 20px Archivo,sans-serif;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);text-align:center;text-transform:uppercase}
+.tm-form input:focus{outline:3px solid var(--org);border-color:var(--org)}
+.tm-verdict{margin:12px 0 14px;border-radius:12px;padding:10px 14px;font-weight:700}
+.tm-verdict.ok{background:var(--tm-oksoft);color:var(--tm-ok)}
+.tm-verdict.no{background:var(--tm-nosoft);color:var(--redink)}
+.tm-verdict.chk{background:var(--orgsoft);color:var(--tm-orgink)}
+.tm-form details{margin:12px 0 14px}
+.tm-form summary{cursor:pointer;color:var(--mute);font-weight:600;padding:6px 0}
+.tm-note{width:100%;font:17px "Source Sans 3",sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin-top:6px}
+.tm-save{width:100%;min-height:56px;border:0;border-radius:14px;background:var(--tm-btn);color:#fff;font:800 20px Archivo,sans-serif;cursor:pointer;margin-top:4px}
+.tm-save:disabled{opacity:.4;cursor:default}
+.tm-save:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.tm-why{margin:8px 0 0;text-align:center;color:var(--mute);font-size:15px;min-height:1.4em}
+ol.tm-list{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.tm-list li{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:0 10px;align-items:baseline;padding:8px 12px;border-radius:10px;background:var(--soft);margin:0}
+.tm-list .t,.tm-list .v{font-weight:800;font-variant-numeric:tabular-nums}
+.tm-list .v{text-align:right;white-space:nowrap}
+.tm-list .m{grid-column:2/4;color:var(--mute);font-size:14px}
+.tm-list li.no{background:var(--tm-nosoft)}.tm-list li.no .v{color:var(--redink)}
+.tm-list li.empty{display:block;color:var(--mute)}
+.tm-pend{color:var(--tm-orgink);font-weight:700}
+.tm-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tm-tools button{min-height:44px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:0 14px;font:600 15px "Source Sans 3",sans-serif;cursor:pointer}
+.tm-tools button:focus-visible{outline:3px solid var(--org)}
+#tm-toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1f1515;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;width:max-content;max-width:90vw;text-align:center;z-index:40;box-shadow:0 4px 20px #0005}
+#tm-toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.tm-card.late{animation:none}}
+</style>
+<section class="sec" id="temperatur" data-r="a">
+  <div class="wrap">
+    <span class="tag a">Für alle · Ausschank</span>
+    <h2>Temperatur messen</h2>
+    <p>Wir müssen die Temperatur unserer Suppen regelmäßig mit dem Stabthermometer messen und dokumentieren. Trag jede Messung hier ein. Sie landet direkt in unserer Tabelle. Papier nur im Notfall.</p>
+    <ol class="steps">
+      <li>Stabthermometer in die <b>Mitte</b> der Suppe stecken, nicht an Rand oder Boden. Warten, bis der Wert steht.</li>
+      <li><b>Speise</b>, <b>Messpunkt</b> und <b>Temperatur</b> wählen, dann <b>Speichern</b>.</li>
+      <li>Wert zu niedrig? Wähle, was du gemacht hast, und miss nach 10 Minuten nach. Thermometer danach abwischen und desinfizieren.</li>
+    </ol>
+    <div class="note"><p><b>Wann messen?</b> Jeden Topf nach dem Aufkochen (mindestens 72 °C), im Warmhaltetopf alle 2 Stunden (mindestens 65 °C), die gekühlte Suppe morgens vor dem Aufkochen (höchstens 7 °C). Grenzwerte als Richtwerte, maßgeblich ist die Hygieneschulung.</p></div>
+
+    <div class="tm-head"><h3>Stand jetzt</h3><button type="button" class="tm-sync" id="tm-sync" title="Jetzt speichern und aktualisieren">…</button></div>
+    <div class="tm-cards" id="tm-cards"></div>
+
+    <form class="tm-form" id="tm-f" autocomplete="off" novalidate>
+      <fieldset><legend>Speise</legend><div class="tm-opts" id="tm-foods"></div></fieldset>
+      <fieldset><legend>Messpunkt</legend><div class="tm-opts" id="tm-points"></div></fieldset>
+      <div class="tm-row">
+        <div class="tm-temp"><label for="tm-temp"><b>Temperatur</b></label><input id="tm-temp" inputmode="decimal" enterkeyhint="done" placeholder="z. B. 72"><span class="u">°C</span></div>
+        <div class="tm-by"><label for="tm-by">Kürzel</label><input id="tm-by" maxlength="6" autocapitalize="characters" placeholder="z. B. JF"></div>
+      </div>
+      <div class="tm-verdict" id="tm-verdict" role="status" hidden></div>
+      <fieldset id="tm-actbox" hidden><legend>Was hast du gemacht?</legend><div class="tm-opts" id="tm-acts"></div></fieldset>
+      <details id="tm-notebox"><summary>Bemerkung (optional)</summary><input class="tm-note" id="tm-note" maxlength="200" placeholder="z. B. Korrektur, Topf getauscht …"></details>
+      <button class="tm-save" id="tm-save" type="submit" disabled>Speichern</button>
+      <p class="tm-why" id="tm-why"></p>
+    </form>
+
+    <h3>Heute gemessen</h3>
+    <ol class="tm-list" id="tm-list"></ol>
+    <p style="font-size:15px;color:var(--mute);margin-top:10px">Falsch eingetragen? Einfach neu messen und bei „Bemerkung“ <b>Korrektur</b> schreiben. Einträge werden nicht gelöscht.</p>
+    <div class="note"><p><b>Kein Netz?</b> Trotzdem speichern. Die Messung bleibt auf dem Handy und wird automatisch nachgeschickt, sobald wieder Netz da ist. <b>Geht gar nichts mehr</b> (Handy leer, Seite lädt nicht): Notfall-Messblatt aus der Kasse benutzen und abends hier nachtragen.</p></div>
+    <div class="tm-tools"><button type="button" id="tm-csv">Meine Messungen als CSV sichern</button></div>
+  </div>
+</section>
+<div id="tm-toast" role="status" aria-live="polite"></div>
+
 <section class="sec" id="huette" data-r="a">
   <div class="wrap">
     <span class="tag a">Für alle · letzte Schicht</span>
@@ -765,6 +868,198 @@ q.addEventListener('keydown',e=>{if(e.key==='Escape'){q.value='';run();e.stopPro
 qx.addEventListener('click',()=>{q.value='';run();q.focus()});
 hits.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)jump(found[+b.dataset.k])});
 }
+</script>
+<script>
+/* ===== Temperaturmessung: schreibt in die Google-Tabelle (Apps Script), merkt sich offline Messungen ===== */
+(function () {
+  'use strict';
+  const C = {
+    api: 'https://script.google.com/macros/s/AKfycbx9TVq8TUPItvmj4-w4ChvABT8BpHs0Dj3WI8PGmYFFWre6SjfQAOuxoQ2ikyfS7NGE/exec',
+    intervalMin: 120, recheckMin: 10, plausible: [-30, 110],
+    hours: { default: [11, 21.25], 0: [11, 20.25] },
+    foods: ['Blumenkohl trifft Orient', 'Pastinake Bratapfel'],
+    points: [
+      { label: 'Warmhaltetopf', hint: 'heiß halten', min: 65, actions: ['Neu aufgekocht', 'Aus dem Verkauf genommen', 'Verworfen', 'Sonstiges'] },
+      { label: 'Nach dem Aufkochen', hint: 'Induktionsplatte', min: 72, actions: ['Weiter erhitzt', 'Sonstiges'] },
+      { label: 'Gekühlt', hint: 'Balkon / Anlieferung', max: 7, actions: ['Sofort aufgekocht', 'Nachgekühlt', 'Verworfen', 'Sonstiges'] }
+    ]
+  };
+  window.TM_CONFIG = C;
+  const $ = id => document.getElementById(id);
+  if (!$('tm-f')) return;
+  const LS = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  const pad = n => String(n).padStart(2, '0');
+  const dayOf = t => { const d = new Date(t); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+  const hm = t => { const d = new Date(t); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+  const ago = ms => { const m = Math.max(0, Math.round(ms / 60000)); if (m < 1) return 'gerade eben'; if (m < 60) return 'vor ' + m + ' min'; const h = Math.floor(m / 60); return 'vor ' + h + ' h' + (m % 60 ? ' ' + (m % 60) + ' min' : ''); };
+  const fmtT = v => Number(v).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' °C';
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const pointBy = l => C.points.find(p => p.label === l);
+  const limitText = p => p.min != null ? '≥ ' + p.min + ' °C' : '≤ ' + p.max + ' °C';
+  const isOk = (p, t) => p.min != null ? t >= p.min : t <= p.max;
+  const isHot = e => { const p = pointBy(e.point); return !!(p && p.min != null); };
+  const isCold = e => { const p = pointBy(e.point); return !!(p && p.max != null); };
+  const STOPPED = ['Verworfen', 'Aus dem Verkauf genommen'];
+
+  let dev = LS.get('tm.dev', ''); if (!dev) { dev = Math.random().toString(36).slice(2, 8); LS.set('tm.dev', dev); }
+  const log = () => LS.get('tm.log', []);
+  const outbox = () => LS.get('tm.outbox', []);
+  let server = LS.get('tm.server', { day: '', entries: [] });
+  let online = null;
+
+  const radios = (name, list) => list.map(o => {
+    const v = typeof o === 'string' ? o : o.label;
+    const sub = typeof o === 'string' ? '' : '<small>' + esc(o.hint) + ' · ' + limitText(o) + '</small>';
+    return '<label><input type="radio" name="' + name + '" value="' + esc(v) + '"><span>' + esc(v) + sub + '</span></label>';
+  }).join('');
+  $('tm-foods').innerHTML = radios('tm-food', C.foods);
+  $('tm-points').innerHTML = radios('tm-point', C.points);
+  $('tm-by').value = LS.get('tm.by', '');
+  const val = n => { const el = document.querySelector('input[name="' + n + '"]:checked'); return el ? el.value : ''; };
+  const by = () => $('tm-by').value.trim().toUpperCase().replace(/\s+/g, '').slice(0, 6);
+
+  function parseTemp() {
+    const s = $('tm-temp').value.trim().replace(',', '.').replace(/\s|°|c$/gi, '').replace(/\.$/, '');
+    if (s === '' || s === '-') return null;
+    if (!/^-?\d+(\.\d+)?$/.test(s)) return NaN;
+    return Math.round(Number(s) * 10) / 10;
+  }
+  function check() {
+    const p = pointBy(val('tm-point')), t = parseTemp(), food = val('tm-food'), v = $('tm-verdict'), box = $('tm-actbox');
+    let ok = true, needAct = false, why = '';
+    v.hidden = true; v.className = 'tm-verdict';
+    if (t !== null && (isNaN(t) || t < C.plausible[0] || t > C.plausible[1])) { v.hidden = false; v.classList.add('chk'); v.textContent = 'Bitte den Wert prüfen.'; ok = false; }
+    else if (p && t !== null) {
+      v.hidden = false;
+      if (isOk(p, t)) { v.classList.add('ok'); v.textContent = '✓ In Ordnung (Grenzwert ' + limitText(p) + ')'; }
+      else { needAct = true; v.classList.add('no'); v.textContent = (p.min != null ? '✗ Zu kalt! ' : '✗ Zu warm! ') + 'Grenzwert ' + limitText(p) + '. Was hast du gemacht?'; }
+    }
+    if (needAct) {
+      if (box.dataset.p !== p.label) { box.dataset.p = p.label; $('tm-acts').innerHTML = radios('tm-act', p.actions); }
+      box.hidden = false;
+      if (!val('tm-act')) { ok = false; why = 'Bitte wählen, was du gemacht hast.'; }
+      else if (val('tm-act') === 'Sonstiges' && !$('tm-note').value.trim()) { ok = false; why = 'Bitte bei „Bemerkung“ kurz beschreiben.'; $('tm-notebox').open = true; }
+    } else box.hidden = true;
+    if (!food) { ok = false; why = 'Bitte die Speise wählen.'; }
+    else if (!p) { ok = false; why = 'Bitte den Messpunkt wählen.'; }
+    else if (t === null) { ok = false; why = 'Bitte die Temperatur eintragen.'; }
+    else if (isNaN(t)) ok = false;
+    if (ok && by().length < 2) { ok = false; why = 'Bitte dein Kürzel eintragen.'; }
+    const started = food || p || t !== null;
+    $('tm-why').textContent = ok || !started ? '' : why;
+    $('tm-save').disabled = !ok;
+    return { ok, p, t, food, needAct };
+  }
+  $('tm-f').addEventListener('input', check);
+  $('tm-f').addEventListener('change', check);
+  $('tm-by').addEventListener('change', () => { $('tm-by').value = by(); LS.set('tm.by', by()); });
+
+  $('tm-f').addEventListener('submit', e => {
+    e.preventDefault();
+    const s = check(); if (!s.ok) return;
+    LS.set('tm.by', by());
+    const en = { id: dev + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), at: Date.now(), food: s.food, point: s.p.label,
+      temp: s.t, limit: limitText(s.p), ok: !s.needAct, action: s.needAct ? val('tm-act') : '', note: $('tm-note').value.trim(), by: by(), dev };
+    const L = log(); L.push(en); LS.set('tm.log', L.slice(-2000));
+    const q = outbox(); q.push(en); LS.set('tm.outbox', q);
+    toast((en.ok ? '✓ ' : '⚠ ') + 'Gespeichert: ' + en.food + ' ' + fmtT(en.temp));
+    if (navigator.vibrate) navigator.vibrate(en.ok ? 40 : [90, 60, 90]);
+    $('tm-temp').value = ''; $('tm-note').value = ''; $('tm-notebox').open = false;
+    document.querySelectorAll('input[name="tm-food"],input[name="tm-act"]').forEach(i => { i.checked = false; });
+    check(); render(); flush();
+    $('tm-cards').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  function todays() {
+    const d = dayOf(Date.now()), m = new Map(), q = new Set(outbox().map(e => e.id));
+    if (server.day === d) server.entries.forEach(e => m.set(e.id, Object.assign({}, e, { pending: false })));
+    log().forEach(e => { if (dayOf(e.at) === d && !m.has(e.id)) m.set(e.id, Object.assign({}, e, { pending: q.has(e.id) })); });
+    return [...m.values()].sort((a, b) => b.at - a.at);
+  }
+  function openNow(t) { const d = new Date(t), h = C.hours[d.getDay()] || C.hours.default, x = d.getHours() + d.getMinutes() / 60; return x >= h[0] && x < h[1]; }
+  const buzzed = new Set();
+  function render() {
+    const list = todays(), now = Date.now(), open = openNow(now);
+    $('tm-cards').innerHTML = C.foods.map(f => {
+      const mine = list.filter(e => e.food === f), last = mine.find(isHot), cold = mine.find(isCold);
+      let cls = open ? 'due' : 'idle', badge = open ? 'bitte messen' : 'außerhalb der Öffnungszeit', line = 'Heute noch keine Messung der warmen Suppe.';
+      if (last) {
+        line = '<span class="big">' + fmtT(last.temp) + '</span> · ' + esc(last.point) + ' · ' + hm(last.at) + ' (' + ago(now - last.at) + ') · ' + esc(last.by);
+        if (!last.ok && STOPPED.includes(last.action)) { cls = 'due'; badge = esc(last.action.toLowerCase()) + ' · neue Suppe messen'; }
+        else if (!last.ok) {
+          const due = last.at + C.recheckMin * 60000;
+          cls = 'bad'; badge = now >= due ? 'jetzt nachmessen!' : 'nachmessen um ' + hm(due);
+          if (now >= due) { cls += ' late'; if (!buzzed.has(last.id)) { buzzed.add(last.id); if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } }
+        } else if (open) {
+          const due = last.at + C.intervalMin * 60000;
+          if (now >= due) { cls = 'due'; badge = 'Messung fällig'; } else { cls = 'ok'; badge = 'ok · nächste um ' + hm(due); }
+        } else { cls = 'ok'; badge = 'ok'; }
+      }
+      const coldLine = cold ? '<p>Gekühlt: ' + fmtT(cold.temp) + ' · ' + hm(cold.at) + (cold.ok ? '' : ' · ⚠ ' + esc(cold.action)) + '</p>' : '';
+      return '<div class="tm-card ' + cls + '"><div class="hd"><span class="n">' + esc(f) + '</span><span class="tm-badge">' + badge + '</span></div><p>' + line + '</p>' + coldLine + '</div>';
+    }).join('');
+    $('tm-list').innerHTML = list.length ? list.map(e =>
+      '<li class="' + (e.ok ? '' : 'no') + '"><span class="t">' + hm(e.at) + '</span><span>' + esc(e.food) + '</span><span class="v">' + fmtT(e.temp) + '</span>' +
+      '<span class="m">' + esc(e.point) + ' · ' + esc(e.by) + (e.action ? ' · Maßnahme: ' + esc(e.action) : '') + (e.note ? ' · ' + esc(e.note) : '') +
+      (e.pending ? ' · <span class="tm-pend">wartet auf Netz</span>' : '') + '</span></li>').join('')
+      : '<li class="empty">Heute noch keine Messungen.</li>';
+    const n = outbox().length, ch = $('tm-sync');
+    if (n) { ch.className = 'tm-sync wait'; ch.textContent = '⏳ ' + n + ' warten auf Netz'; }
+    else if (online === false) { ch.className = 'tm-sync wait'; ch.textContent = 'Keine Verbindung zur Tabelle'; }
+    else if (online === null) { ch.className = 'tm-sync'; ch.textContent = 'Verbinde …'; }
+    else { ch.className = 'tm-sync'; ch.textContent = '✓ Alles in der Tabelle'; }
+  }
+
+  const fetchT = (u, o, ms) => { const c = new AbortController(), t = setTimeout(() => c.abort(), ms || 12000); return fetch(u, Object.assign({}, o, { signal: c.signal })).finally(() => clearTimeout(t)); };
+  let busy = false;
+  async function flush() {
+    if (busy) return; busy = true;
+    try {
+      let q = outbox();
+      while (q.length) {
+        const r = await fetchT(C.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(q[0]) });
+        const j = await r.json();
+        if (!j || (!j.ok && !j.reject)) throw new Error((j && j.error) || 'Fehler');
+        if (j.reject) { const L = log(), x = L.find(e => e.id === q[0].id); if (x) { x.rejected = j.error; LS.set('tm.log', L); } }
+        q = outbox(); q.shift(); LS.set('tm.outbox', q);
+      }
+      online = true;
+    } catch (e) { online = false; }
+    busy = false;
+    await pull();
+  }
+  async function pull() {
+    try {
+      const d = dayOf(Date.now());
+      const r = await fetchT(C.api + '?day=' + d + '&t=' + Date.now(), { method: 'GET' });
+      const j = await r.json();
+      if (j && j.ok) { server = { day: d, entries: j.entries || [] }; LS.set('tm.server', server); if (!outbox().length) online = true; } else online = false;
+    } catch (e) { online = false; }
+    render();
+  }
+  $('tm-sync').addEventListener('click', () => { toast('Speichere und aktualisiere …'); flush(); });
+  addEventListener('online', flush);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') flush(); });
+  setInterval(() => { if (document.visibilityState === 'visible') flush(); }, 60000);
+  setInterval(render, 20000);
+
+  $('tm-csv').addEventListener('click', () => {
+    const L = log(); if (!L.length) { toast('Auf diesem Gerät gibt es noch keine Messungen.'); return; }
+    const rows = [['Messzeit', 'Speise', 'Messpunkt', 'Temperatur °C', 'Grenzwert', 'In Ordnung', 'Maßnahme', 'Bemerkung', 'Kürzel', 'Gerät', 'Eintrag-ID']]
+      .concat(L.map(e => [new Date(e.at).toLocaleDateString('de-DE') + ' ' + hm(e.at), e.food, e.point, String(e.temp).replace('.', ','), e.limit, e.ok ? 'ja' : 'NEIN', e.action || '', e.note || '', e.by, e.dev, e.id]));
+    const csv = '﻿' + rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(';')).join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'Temperaturmessung_' + dayOf(Date.now()) + '_' + (by() || dev) + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+  });
+  let toastT = 0;
+  function toast(t) { const el = $('tm-toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2800); }
+
+  render(); check(); flush();
+  window.TM = { flush, pull, render, check };
+})();
 </script>
 </body>
 </html>
