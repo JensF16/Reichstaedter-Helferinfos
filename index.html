@@ -579,6 +579,15 @@ th{font:700 14px Archivo,sans-serif;color:var(--mute);background:var(--soft)}
 .game{border:2px solid var(--line);border-radius:16px;padding:20px 22px;background:var(--bg);display:flex;flex-direction:column}
 .game h3{margin:0 0 .4em}.game .k{font:700 13px Archivo,sans-serif;color:var(--mute);margin:0 0 4px}
 .game ul{margin-bottom:1.2em}.game .cta{margin-top:auto;align-self:flex-start}
+.ghead{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;margin-bottom:.6em}.ghead p:last-child{margin:0}
+.thumb{all:unset;box-sizing:border-box;flex:none;width:92px;cursor:zoom-in;text-align:center;font:600 12px/1.3 "Source Sans 3",sans-serif;color:var(--mute)}
+.thumb img{display:block;width:92px;aspect-ratio:836/1182;object-fit:cover;border-radius:8px;border:1px solid var(--line);box-shadow:0 2px 8px #0002;margin-bottom:4px;transition:transform .15s}
+.thumb:hover img{transform:scale(1.04)}.thumb:focus-visible{outline:3px solid var(--org);outline-offset:3px;border-radius:8px}
+.lb{border:0;padding:0;background:none;max-width:none;max-height:none;width:100%;height:100%;display:none;place-items:center;overflow:hidden}
+.lb[open]{display:grid}.lb::backdrop{background:#000c}
+.lb img{max-width:min(92vw,600px);max-height:88vh;width:auto;height:auto;border-radius:10px;box-shadow:0 10px 40px #0008;cursor:zoom-out}
+.lb button{position:fixed;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#1f1515;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 2px 10px #0006}
+.lb button:focus-visible{outline:3px solid var(--org)}
 </style>
 <section class="sec" id="spiele" data-r="a">
   <div class="wrap">
@@ -588,9 +597,10 @@ th{font:700 14px Archivo,sans-serif;color:var(--mute);background:var(--soft)}
     <div class="note"><p><b>Es gibt keine Gewinne.</b> Wer fragt: Quiz und Spiel sind nur zum Spaß.</p></div>
     <div class="games">
       <div class="game">
-        <p class="k">Quiz</p>
+        <div class="ghead"><div><p class="k">Quiz</p>
         <h3>Aalener Adventsquiz</h3>
-        <p>Ein kurzes Quiz zum Zeitvertreib, während die Suppe angerichtet wird.</p>
+        <p>Ein kurzes Quiz zum Zeitvertreib, während die Suppe angerichtet wird.</p></div>
+        <button class="thumb" type="button" data-full="plakat-quiz.jpg" data-alt="Plakat Adventsquiz mit QR-Code zum Quiz" aria-label="Plakat Aalener Adventsquiz vergrößern"><img src="plakat-quiz.jpg" alt="" loading="lazy">Plakat ansehen</button></div>
         <ul>
           <li>5 Fragen zu Aalen, zum Tierheim Dreherhof und zu TAAktgefühl e.V.</li>
           <li>Nach jeder Antwort gibt es eine kurze Erklärung</li>
@@ -600,9 +610,10 @@ th{font:700 14px Archivo,sans-serif;color:var(--mute);background:var(--soft)}
         <a class="cta" href="https://jensf16.github.io/TAAktgefuehl-Quiz/" target="_blank" rel="noopener">Zum Quiz ↗</a>
       </div>
       <div class="game">
-        <p class="k">Spiel</p>
+        <div class="ghead"><div><p class="k">Spiel</p>
         <h3>Suppenküche Aalen</h3>
-        <p>Ein Handyspiel, in dem man selbst einen Suppenstand auf dem Weihnachtsmarkt führt.</p>
+        <p>Ein Handyspiel, in dem man selbst einen Suppenstand auf dem Weihnachtsmarkt führt.</p></div>
+        <button class="thumb" type="button" data-full="plakat-spiel.jpg" data-alt="Plakat Suppenküche mit QR-Code zum Spiel" aria-label="Plakat Suppenküche Aalen vergrößern"><img src="plakat-spiel.jpg" alt="" loading="lazy">Plakat ansehen</button></div>
         <ul>
           <li>Per Antippen: Zutaten schneiden, kochen, schöpfen, servieren, kassieren</li>
           <li>Ein Markttag dauert etwa 2,5 Minuten, davor 10 Sekunden zum Vorkochen</li>
@@ -649,6 +660,7 @@ th{font:700 14px Archivo,sans-serif;color:var(--mute);background:var(--soft)}
   </div>
 </footer>
 </main>
+<dialog class="lb" id="lb" aria-label="Plakat"><img id="lbimg" alt=""><button type="button" id="lbx" aria-label="Schließen">✕</button></dialog>
 
 <script>
 {
@@ -667,6 +679,9 @@ const root=document.documentElement,themeBtn=document.getElementById('theme'),mq
 const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':mq.matches;
 const showTheme=()=>{const d=isDark();root.dataset.theme=d?'dark':'light';themeBtn.setAttribute('aria-label',d?'Helle Ansicht':'Dunkle Ansicht')};
 showTheme();
+const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg');
+document.querySelectorAll('.thumb').forEach(t=>t.addEventListener('click',()=>{lbimg.src=t.dataset.full;lbimg.alt=t.dataset.alt;lb.showModal()}));
+lb.addEventListener('click',()=>lb.close());
 themeBtn.addEventListener('click',()=>{root.dataset.theme=isDark()?'light':'dark';store.set('ta-theme',root.dataset.theme);showTheme()});
 const btns=[...document.querySelectorAll('.roles button')];
 const applyRole=f=>{
