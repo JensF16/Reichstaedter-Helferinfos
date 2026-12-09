@@ -584,8 +584,8 @@ th{font:700 14px Archivo,sans-serif;color:var(--mute);background:var(--soft)}
 .tm-temp{display:flex;align-items:center;gap:10px;flex:1 1 220px}
 .tm-temp input{flex:1;min-width:0;width:100%;font:800 32px Archivo,sans-serif;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);text-align:center}
 .tm-temp .u{font:800 24px Archivo,sans-serif}
-.tm-by{display:flex;align-items:center;gap:8px;flex:0 1 210px;font-weight:700}
-.tm-by input{width:7.5em;font:800 20px Archivo,sans-serif;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);text-align:center;text-transform:uppercase}
+.tm-by{display:flex;align-items:center;gap:10px;flex:1 1 240px;font-weight:700}
+.tm-by input{flex:1;min-width:0;width:100%;font:700 19px "Source Sans 3",sans-serif;padding:11px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
 .tm-form input:focus{outline:3px solid var(--org);border-color:var(--org)}
 .tm-verdict{margin:12px 0 14px;border-radius:12px;padding:10px 14px;font-weight:700}
 .tm-verdict.ok{background:var(--tm-oksoft);color:var(--tm-ok)}
@@ -633,7 +633,7 @@ ol.tm-list{list-style:none;padding:0;margin:0;display:grid;gap:6px}
       <fieldset><legend>Messpunkt</legend><div class="tm-opts" id="tm-points"></div></fieldset>
       <div class="tm-row">
         <div class="tm-temp"><label for="tm-temp"><b>Temperatur</b></label><input id="tm-temp" inputmode="decimal" enterkeyhint="done" placeholder="z. B. 72"><span class="u">°C</span></div>
-        <div class="tm-by"><label for="tm-by">Kürzel</label><input id="tm-by" maxlength="6" autocapitalize="characters" placeholder="z. B. JF"></div>
+        <div class="tm-by"><label for="tm-by">Name</label><input id="tm-by" maxlength="30" autocapitalize="words" autocomplete="name" placeholder="Vor- und Nachname"></div>
       </div>
       <div class="tm-verdict" id="tm-verdict" role="status" hidden></div>
       <fieldset id="tm-actbox" hidden><legend>Was hast du gemacht?</legend><div class="tm-opts" id="tm-acts"></div></fieldset>
@@ -919,7 +919,7 @@ hits.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(
   $('tm-points').innerHTML = radios('tm-point', C.points);
   $('tm-by').value = LS.get('tm.by', '');
   const val = n => { const el = document.querySelector('input[name="' + n + '"]:checked'); return el ? el.value : ''; };
-  const by = () => $('tm-by').value.trim().toUpperCase().replace(/\s+/g, '').slice(0, 6);
+  const by = () => $('tm-by').value.trim().replace(/\s+/g, ' ').slice(0, 30);
 
   function parseTemp() {
     const s = $('tm-temp').value.trim().replace(',', '.').replace(/\s|°|c$/gi, '').replace(/\.$/, '');
@@ -947,7 +947,7 @@ hits.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(
     else if (!p) { ok = false; why = 'Bitte den Messpunkt wählen.'; }
     else if (t === null) { ok = false; why = 'Bitte die Temperatur eintragen.'; }
     else if (isNaN(t)) ok = false;
-    if (ok && by().length < 2) { ok = false; why = 'Bitte dein Kürzel eintragen.'; }
+    if (ok && by().length < 2) { ok = false; why = 'Bitte deinen Namen eintragen.'; }
     const started = food || p || t !== null;
     $('tm-why').textContent = ok || !started ? '' : why;
     $('tm-save').disabled = !ok;
@@ -1048,11 +1048,11 @@ hits.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(
 
   $('tm-csv').addEventListener('click', () => {
     const L = log(); if (!L.length) { toast('Auf diesem Gerät gibt es noch keine Messungen.'); return; }
-    const rows = [['Messzeit', 'Speise', 'Messpunkt', 'Temperatur °C', 'Grenzwert', 'In Ordnung', 'Maßnahme', 'Bemerkung', 'Kürzel', 'Gerät', 'Eintrag-ID']]
+    const rows = [['Messzeit', 'Speise', 'Messpunkt', 'Temperatur °C', 'Grenzwert', 'In Ordnung', 'Maßnahme', 'Bemerkung', 'Name', 'Gerät', 'Eintrag-ID']]
       .concat(L.map(e => [new Date(e.at).toLocaleDateString('de-DE') + ' ' + hm(e.at), e.food, e.point, String(e.temp).replace('.', ','), e.limit, e.ok ? 'ja' : 'NEIN', e.action || '', e.note || '', e.by, e.dev, e.id]));
     const csv = '﻿' + rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(';')).join('\r\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-    a.download = 'Temperaturmessung_' + dayOf(Date.now()) + '_' + (by() || dev) + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+    a.download = 'Temperaturmessung_' + dayOf(Date.now()) + '_' + ((by() || dev).replace(/[^\wäöüÄÖÜß-]+/g, '_')) + '.csv'; document.body.appendChild(a); a.click(); a.remove();
   });
   let toastT = 0;
   function toast(t) { const el = $('tm-toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2800); }
