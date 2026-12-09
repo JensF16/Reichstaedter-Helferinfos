@@ -298,7 +298,7 @@ main{padding-top:60px}
 table{width:100%;border-collapse:collapse;margin:1em 0;font-size:16px}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font:700 14px Archivo,sans-serif;color:var(--mute);background:var(--soft)}
-@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700;color:var(--mute);white-space:normal}}
+@media(max-width:600px){table{font-size:16px}.stack,.stack tbody{display:block}.stack thead{display:none}.stack tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0;text-align:start;line-height:1.45}.stack td:first-child{padding-bottom:4px}.stack td[data-l]::before{content:attr(data-l) ": ";font-weight:700;color:var(--mute)}}
 </style>
 <section class="sec" id="ausschank" data-r="s">
   <div class="wrap">
@@ -315,8 +315,8 @@ th{font:700 14px Archivo,sans-serif;color:var(--mute);background:var(--soft)}
     </ol>
     <h3>Toppings pro Portion</h3>
     <table class="stack"><thead><tr><th>Suppe</th><th>Toppings</th><th>Brot</th></tr></thead><tbody>
-      <tr><td><b>Blumenkohl trifft Orient</b></td><td>1 TL Chiliflocken, 1 EL Olivenöl, 1 EL Zitronensaft</td><td class="nw">½–1 Scheibe</td></tr>
-      <tr><td><b>Pastinake Bratapfel</b></td><td>1–2 EL angebratene Apfel-/Zwiebelwürfel, 1–2 EL vegane Schlagsahne, 1 EL Schnittlauch, 1 EL Schnittlauchöl</td><td class="nw">½–1 Scheibe</td></tr>
+      <tr><td><b>Blumenkohl trifft Orient</b></td><td data-l="Toppings">1 TL Chiliflocken, 1 EL Olivenöl, 1 EL Zitronensaft</td><td class="nw" data-l="Brot">½–1 Scheibe</td></tr>
+      <tr><td><b>Pastinake Bratapfel</b></td><td data-l="Toppings">1–2 EL angebratene Apfel-/Zwiebelwürfel, 1–2 EL vegane Schlagsahne, 1 EL Schnittlauch, 1 EL Schnittlauchöl</td><td class="nw" data-l="Brot">½–1 Scheibe</td></tr>
     </tbody></table>
     <p style="color:var(--mute);font-size:15px">Richtwerte aus der Datei „Suppenrezepte“.</p>
     <div class="note"><p>Neue Suppe wird knapp? Sag den Springern früh Bescheid. Sie brauchen Vorlauf, um nachzuliefern oder nachzukochen.</p></div>
