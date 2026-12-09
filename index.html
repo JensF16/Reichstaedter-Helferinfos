@@ -118,10 +118,11 @@ main{padding-top:60px}
   <div class="g" data-r="j">Springer-Team</div>
   <a href="#springer" data-r="j"><i class="dot j"></i>Dein Tag als Springer</a>
   <a href="#vorkochen" data-r="j"><i class="dot j"></i>Vorkochen am Abend</a>
+  <a href="#rezepte" data-r="j"><i class="dot j"></i>Suppenrezepte</a>
   <div class="g">Für alle</div>
   <a href="#allergene" data-r="a"><i class="dot"></i>Zutaten &amp; Allergene</a>
   <a href="#hygiene" data-r="a"><i class="dot"></i>Hygiene &amp; Kleidung</a>
-  <a href="#temperatur" data-r="a"><i class="dot"></i>Temperatur messen</a>
+  <a href="#temperatur" data-r="a"><i class="dot"></i>Temperatur messen 📝</a>
   <a href="#huette" data-r="a"><i class="dot"></i>Hütte &amp; Tagesende</a>
   <a href="#ausfall" data-r="a"><i class="dot"></i>Wenn du ausfällst</a>
   <a href="#spiele" data-r="a"><i class="dot"></i>Infos zu Quiz &amp; Spiel</a>
@@ -481,7 +482,7 @@ th{font:700 14px Archivo,sans-serif;color:var(--mute);background:var(--soft)}
   <div class="wrap">
     <span class="tag j">Springer-Team · abends</span>
     <h2>Vorkochen am Abend</h2>
-    <p>Jede Suppe wird in einem eigenen 20-Liter-Topf gekocht. Das ergibt etwa 40 bis 50 Portionen, also eine Tagesration. Rezepte (mit anpassbaren Portionen), Einkaufsliste und Allergentabelle stehen in der Datei „Suppenrezepte“. Das Gemüse wird nicht am Kochabend geschnitten, sondern vorher.</p>
+    <p>Jede Suppe wird in einem eigenen 20-Liter-Topf gekocht. Das ergibt etwa 40 bis 50 Portionen, also eine Tagesration. Die Rezepte mit anpassbaren Portionen findest du unter <a href="#rezepte">Suppenrezepte</a>. Einkaufsliste und Allergentabelle stehen in der Datei „Suppenrezepte“. Das Gemüse wird nicht am Kochabend geschnitten, sondern vorher.</p>
     <div class="eve">
       <div><b>Mittwoch</b><span>Nach der Hygieneschulung: Gemüse für Do und Fr waschen, schneiden, vakuumieren. Suppen für Donnerstag kochen.</span></div>
       <div><b>Donnerstag</b><span>Suppen für Freitag kochen. Gemüse ist fertig.</span></div>
@@ -499,7 +500,129 @@ th{font:700 14px Archivo,sans-serif;color:var(--mute);background:var(--soft)}
     </ol>
     <h3>Toppings gleich mit vorbereiten</h3>
     <ul><li>Zitronensaft pressen</li><li>Apfel-/Zwiebelwürfel anbraten und portionsweise vakuumieren</li><li>Schnittlauchöl herstellen</li></ul>
-    <p style="color:var(--mute);font-size:15px">Details in der Datei „Suppenrezepte“.</p>
+    <p style="color:var(--mute);font-size:15px">Details bei den <a href="#rezepte">Suppenrezepten</a>.</p>
+  </div>
+</section>
+
+<style>
+.rz-jump{display:flex;flex-wrap:wrap;gap:8px;margin:.4em 0 1.2em}
+.rz-jump a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;text-decoration:none}
+.rz-jump a:hover{border-color:var(--org)}
+.rz{border:2px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px);margin:0 0 22px;background:var(--bg)}
+.rz>h3{margin:0 0 .6em;font-size:clamp(22px,3vw,26px)}
+.rz-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--orgsoft);border-radius:14px;padding:12px 14px;margin-bottom:6px}
+.rz-ctl label{font-weight:700}
+.rz-step{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
+.rz-step button{width:44px;height:44px;border:0;background:none;color:var(--ink);font:800 22px Archivo,sans-serif;cursor:pointer}
+.rz-step button:focus-visible,.rz-step input:focus-visible{outline:3px solid var(--org);outline-offset:-3px}
+.rz-step input{width:4.2em;height:44px;border:0;border-inline:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:800 20px Archivo,sans-serif;text-align:center;-moz-appearance:textfield}
+.rz-step input::-webkit-inner-spin-button,.rz-step input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.rz-info{color:var(--ink);font-size:16px}
+.rz-reset{border:0;background:none;color:var(--redink);text-decoration:underline;font:inherit;font-size:15px;cursor:pointer;padding:6px}
+.rz h4{font:800 17px Archivo,sans-serif;margin:1.4em 0 .5em}
+.rz-list{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.rz-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:baseline;padding:9px 0;margin:0;border-bottom:1px solid var(--line)}
+.rz-list .n{font-weight:700}
+.rz-amt{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rz-amt .v{font:800 18px Archivo,sans-serif}
+.rz-free{color:var(--mute);font-style:italic;white-space:normal}
+.rz-list .hint{grid-column:1/-1;color:var(--mute);font-size:15px;line-height:1.4}
+.rz-steps{counter-reset:rz;list-style:none;padding:0;margin:0}
+.rz-steps li{counter-increment:rz;position:relative;padding-left:44px;margin:0 0 12px}
+.rz-steps li::before{content:counter(rz);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--org);color:#2a1a00;font:800 15px/30px Archivo,sans-serif;text-align:center}
+.rz-steps b{display:block}
+.rz-grp{font:700 14px Archivo,sans-serif;color:var(--mute);margin:1em 0 .5em;text-transform:uppercase;letter-spacing:.04em}
+@media(max-width:600px){.rz-list li{grid-template-columns:minmax(0,1fr)}.rz-amt{text-align:left;white-space:normal}}
+</style>
+<section class="sec" id="rezepte" data-r="j">
+  <div class="wrap">
+    <span class="tag j">Springer-Team · Kochen</span>
+    <h2>Suppenrezepte 🍲</h2>
+    <p>Beide Rezepte aus der Datei „Suppenrezepte“. Stell die <b>Portionen</b> ein, dann rechnen sich alle Mengen mit, genau wie in der Excel. Grundlage sind 40 Portionen à 400 ml, das passt in einen 20-Liter-Topf. Gewürze bei großen Mengen abschmecken. <b>Alle Zutaten sind vegan.</b></p>
+    <div class="rz-jump"><a href="#rz-blumenkohl-trifft-orient">Blumenkohl trifft Orient</a><a href="#rz-pastinake-bratapfel">Pastinake-Bratapfel</a></div>
+    <div class="rz" id="rz-blumenkohl-trifft-orient" data-p="40" data-ml="400" data-pot="20" data-fill="0.8">
+      <h3>Blumenkohl trifft Orient</h3>
+      <div class="rz-ctl"><label for="rz-blumenkohl-trifft-orient-p">Portionen</label><span class="rz-step"><button type="button" data-d="-5" aria-label="5 Portionen weniger">−</button><input id="rz-blumenkohl-trifft-orient-p" type="number" inputmode="numeric" min="1" max="400" step="1" value="40"><button type="button" data-d="5" aria-label="5 Portionen mehr">+</button></span><span class="rz-info" aria-live="polite"></span><button type="button" class="rz-reset" hidden>zurück auf 40</button></div>
+      <h4>Zutaten</h4>
+      <ul class="rz-list">
+        <li><span class="n">Blumenkohl</span><span class="rz-amt" data-k="z" data-f="6" data-h="1"><b class="v">6</b> Köpfe</span><span class="hint">ca. 0,7 kg geputzt pro Kopf</span></li>
+        <li><span class="n">Weiße Bohnen (Abtropfgewicht)</span><span class="rz-amt" data-k="z" data-f="2.88" data-h="0.1"><b class="v">2,9</b> kg</span><span class="hint" data-tpl="entspricht {S/0.24} Dosen à 240 g">entspricht 12 Dosen à 240 g</span></li>
+        <li><span class="n">Cashews</span><span class="rz-amt" data-k="z" data-f="900" data-h="10"><b class="v">900</b> g</span></li>
+        <li><span class="n">Knoblauch</span><span class="rz-amt" data-k="z" data-f="40" data-h="1"><b class="v">40</b> Zehen</span></li>
+        <li><span class="n">Gemüsebrühe</span><span class="rz-amt" data-k="z" data-f="6" data-h="0.25"><b class="v">6</b> L</span><span class="hint">nach und nach zugeben</span></li>
+        <li><span class="n">Vegane Butter (kalt)</span><span class="rz-amt" data-k="z" data-f="600" data-h="10"><b class="v">600</b> g</span><span class="hint">gegenüber Original reduziert</span></li>
+        <li><span class="n">Thymian</span><span class="rz-amt" data-k="z" data-f="16" data-h="1"><b class="v">16</b> Stängel</span><span class="hint">gegenüber Original erhöht</span></li>
+        <li><span class="n">Rosmarin</span><span class="rz-amt" data-k="z" data-f="4.5" data-h="1"><b class="v">5</b> Stängel</span></li>
+        <li><span class="n">Lorbeerblätter</span><span class="rz-amt" data-k="z" data-f="4.5" data-h="1"><b class="v">5</b> Stück</span></li>
+        <li><span class="n">Ras el Hanout</span><span class="rz-amt" data-k="z" data-f="8" data-h="0.5" data-g="11"><b class="v">8–11</b> EL</span><span class="hint">abschmecken</span></li>
+        <li><span class="n">Harissa</span><span class="rz-amt" data-k="z" data-f="3" data-h="0.5" data-g="5"><b class="v">3–5</b> EL</span><span class="hint">Schärfe je nach Marke</span></li>
+        <li><span class="n">Salz</span><span class="rz-amt rz-free">nach Geschmack</span></li>
+      </ul>
+      <h4>Toppings <span style="font-weight:600;color:var(--mute);font-size:15px">für <span class="rz-pp">40</span> Portionen</span></h4>
+      <ul class="rz-list">
+        <li><span class="n">Chiliflocken</span><span class="rz-amt" data-k="t" data-pf="1" data-pt="1" data-i="2.5" data-j="5"><b class="v">100</b> g</span><span class="hint">Pro Portion 1 TL · <span>1 TL ≈ 2,5 g</span></span></li>
+        <li><span class="n">Olivenöl</span><span class="rz-amt" data-k="t" data-pf="1" data-pt="1" data-i="15" data-j="50"><b class="v">600</b> ml</span><span class="hint">Pro Portion 1 EL · <span>1 EL ≈ 15 ml</span></span></li>
+        <li><span class="n">Zitronensaft</span><span class="rz-amt" data-k="t" data-pf="1" data-pt="1" data-i="15" data-j="50"><b class="v">600</b> ml</span><span class="hint">Pro Portion 1 EL · <span data-tpl="ca. {B/40} Zitronen (ca. 40 ml Saft je Zitrone)">ca. 15 Zitronen (ca. 40 ml Saft je Zitrone)</span></span></li>
+        <li><span class="n">Brot</span><span class="rz-amt" data-k="t" data-pf="0.5" data-pt="1" data-i="1" data-j="1"><b class="v">30–40</b> Scheiben</span><span class="hint">Pro Portion 0,5–1 Scheibe · <span data-tpl="ca. {D/20} Brote à ca. 20 Scheiben (für das Maximum)">ca. 2 Brote à ca. 20 Scheiben (für das Maximum)</span></span></li>
+      </ul>
+      <h4>Zubereitung</h4>
+      <div class="rz-grp">Suppe</div>
+      <ol class="rz-steps">
+        <li><b>Kochen</b>Blumenkohl kleinschneiden und mit Bohnen, Cashews, Knoblauch, Gemüsebrühe, Thymian, Rosmarin, Lorbeerblättern und Salz kochen, bis Blumenkohl und Cashews weich sind.</li>
+        <li><b>Pürieren</b>Kräuter entfernen und die Suppe mit der kalten veganen Butter pürieren.</li>
+        <li><b>Abschmecken</b>Beim Pürieren mit Ras el Hanout, Salz und Harissa abschmecken, bei Bedarf weitere Gemüsebrühe ergänzen.</li>
+        <li><b>Abkühlen</b>Suppe abkühlen lassen.</li>
+      </ol>
+    </div>
+    <div class="rz" id="rz-pastinake-bratapfel" data-p="40" data-ml="400" data-pot="20" data-fill="0.8">
+      <h3>Pastinake-Bratapfel</h3>
+      <div class="rz-ctl"><label for="rz-pastinake-bratapfel-p">Portionen</label><span class="rz-step"><button type="button" data-d="-5" aria-label="5 Portionen weniger">−</button><input id="rz-pastinake-bratapfel-p" type="number" inputmode="numeric" min="1" max="400" step="1" value="40"><button type="button" data-d="5" aria-label="5 Portionen mehr">+</button></span><span class="rz-info" aria-live="polite"></span><button type="button" class="rz-reset" hidden>zurück auf 40</button></div>
+      <h4>Zutaten</h4>
+      <ul class="rz-list">
+        <li><span class="n">Pastinaken</span><span class="rz-amt" data-k="z" data-f="5.7" data-h="0.1"><b class="v">5,7</b> kg</span></li>
+        <li><span class="n">Mehligkochende Kartoffeln</span><span class="rz-amt" data-k="z" data-f="700" data-h="25"><b class="v">700</b> g</span></li>
+        <li><span class="n">Zwiebeln</span><span class="rz-amt" data-k="z" data-f="11" data-h="1"><b class="v">11</b> Stück</span></li>
+        <li><span class="n">Öl</span><span class="rz-amt" data-k="z" data-f="300" data-h="50"><b class="v">300</b> ml</span></li>
+        <li><span class="n">Trockener Weißwein</span><span class="rz-amt" data-k="z" data-f="1.4" data-h="0.05"><b class="v">1,4</b> L</span></li>
+        <li><span class="n">Wasser</span><span class="rz-amt" data-k="z" data-f="7" data-h="0.25"><b class="v">7</b> L</span></li>
+        <li><span class="n">Gemüsebrühe (instant)</span><span class="rz-amt" data-k="z" data-f="6" data-h="0.5"><b class="v">6</b> EL</span><span class="hint">abschmecken</span></li>
+        <li><span class="n">Äpfel (z. B. Gala, Elstar)</span><span class="rz-amt" data-k="z" data-f="6" data-h="1"><b class="v">6</b> Stück</span><span class="hint">sparsam dosieren, sonst zu süß (gern säuerlich)</span></li>
+        <li><span class="n">Vegane Schlagsahne</span><span class="rz-amt" data-k="z" data-f="1.15" data-h="0.05"><b class="v">1,15</b> kg</span></li>
+        <li><span class="n">Salz</span><span class="rz-amt rz-free">nach Geschmack</span></li>
+        <li><span class="n">Pfeffer</span><span class="rz-amt rz-free">nach Geschmack</span></li>
+        <li><span class="n">Muskat</span><span class="rz-amt rz-free">nach Geschmack</span></li>
+      </ul>
+      <h4>Toppings <span style="font-weight:600;color:var(--mute);font-size:15px">für <span class="rz-pp">40</span> Portionen</span></h4>
+      <ul class="rz-list">
+        <li><span class="n">Apfel-/Zwiebelwürfel (angebraten)</span><span class="rz-amt" data-k="t" data-pf="1" data-pt="2" data-i="15" data-j="100"><b class="v">900–1200</b> g</span><span class="hint">Pro Portion 1–2 EL · <span data-tpl="Rohgewicht, je halb Apfel und Zwiebel (ca. {B/2/130} Äpfel, {B/2/100} Zwiebeln)">Rohgewicht, je halb Apfel und Zwiebel (ca. 4 Äpfel, 5 Zwiebeln)</span></span></li>
+        <li><span class="n">Vegane Schlagsahne</span><span class="rz-amt" data-k="t" data-pf="1" data-pt="2" data-i="15" data-j="100"><b class="v">900–1200</b> ml</span><span class="hint">Pro Portion 1–2 EL · <span>1 EL ≈ 15 ml</span></span></li>
+        <li><span class="n">Schnittlauch (geschnitten)</span><span class="rz-amt" data-k="t" data-pf="1" data-pt="1" data-i="3" data-j="10"><b class="v">120</b> g</span><span class="hint">Pro Portion 1 EL · <span data-tpl="ca. {B/25} Bund à ca. 25 g">ca. 5 Bund à ca. 25 g</span></span></li>
+        <li><span class="n">Schnittlauchöl</span><span class="rz-amt" data-k="t" data-pf="1" data-pt="1" data-i="15" data-j="50"><b class="v">600</b> ml</span><span class="hint">Pro Portion 1 EL · <span data-tpl="Keimöl, dazu ca. {B/100} Bund Schnittlauch (1 Bund je 100 ml)">Keimöl, dazu ca. 6 Bund Schnittlauch (1 Bund je 100 ml)</span></span></li>
+        <li><span class="n">Brot</span><span class="rz-amt" data-k="t" data-pf="0.5" data-pt="1" data-i="1" data-j="1"><b class="v">30–40</b> Scheiben</span><span class="hint">Pro Portion 0,5–1 Scheibe · <span data-tpl="ca. {D/20} Brote à ca. 20 Scheiben (für das Maximum)">ca. 2 Brote à ca. 20 Scheiben (für das Maximum)</span></span></li>
+      </ul>
+      <h4>Zubereitung</h4>
+      <div class="rz-grp">Suppe</div>
+      <ol class="rz-steps">
+        <li><b>Vorbereiten</b>Pastinaken schälen und grob schneiden. Kartoffeln schälen und grob würfeln. Zwiebeln schälen und würfeln. Äpfel waschen, entkernen und grob würfeln.</li>
+        <li><b>Andünsten</b>Alles im großen Topf in heißem Öl farblos andünsten.</li>
+        <li><b>Kochen</b>Wein, Wasser (zum Bedecken) und Brühe zufügen und aufkochen. Zugedeckt ca. 15 Minuten köcheln lassen.</li>
+        <li><b>Pürieren</b>Sahne in die Suppe rühren und pürieren.</li>
+        <li><b>Würzen</b>Mit Salz, Pfeffer und Muskat würzen.</li>
+        <li><b>Hinweis</b>Bei den Äpfeln sparsam sein, sonst wird die Suppe zu süß. Gern säuerlichere Äpfel für die Suppe verwenden.</li>
+      </ol>
+      <div class="rz-grp">Topping: Apfel/Zwiebelwürfel (Bratapfel)</div>
+      <ol class="rz-steps">
+        <li><b>Schneiden</b>Apfel und Zwiebel in etwa gleich große, feine Würfel schneiden.</li>
+        <li><b>Anbraten</b>In etwas Öl anbraten und mit etwas Salz (wenig!), Zimt, Zucker und Chiliflocken würzen.</li>
+        <li><b>Portionieren</b>Kalt werden lassen und in Portionen einvakuumieren.</li>
+      </ol>
+      <div class="rz-grp">Topping: Schnittlauchöl</div>
+      <ol class="rz-steps">
+        <li><b>Mixen</b>Ca. 1 Bund Schnittlauch auf rund 100 ml neutrales Öl zusammen in den Mixer geben und pürieren, bis es sehr fein ist und sich das Öl leicht erwärmt hat.</li>
+        <li><b>Filtern</b>Stehen lassen. Zuerst die groben Stücke durch ein feines Sieb filtern, danach nochmal durch ein feines Küchentuch (z. B. Küchenpapier oder Kaffeefilter) laufen lassen, damit das Öl klar bleibt. Das dauert eine Weile.</li>
+      </ol>
+    </div>
+    <p style="color:var(--mute);font-size:15px">Mengen werden wie in der Excel linear umgerechnet und auf sinnvolle Schritte gerundet. Bei Abweichungen gilt die Datei „Suppenrezepte“.</p>
   </div>
 </section>
 
@@ -572,10 +695,10 @@ th{font:700 14px Archivo,sans-serif;color:var(--mute);background:var(--soft)}
 .tm-form{background:var(--soft);border-radius:16px;padding:16px;margin-top:14px}
 .tm-form fieldset{border:0;padding:0;margin:0 0 14px;min-width:0}
 .tm-form legend{font:700 16px Archivo,sans-serif;margin-bottom:6px;padding:0}
-.tm-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-.tm-opts label{position:relative;display:block;margin:0}
+.tm-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));grid-auto-rows:1fr;gap:8px}
+.tm-opts label{position:relative;display:flex;margin:0}
 .tm-opts input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}
-.tm-opts span{display:flex;flex-direction:column;justify-content:center;min-height:54px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-weight:700;line-height:1.2}
+.tm-opts span{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:74px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-weight:700;line-height:1.2}
 .tm-opts span small{font-weight:500;color:var(--mute);font-size:13px;margin-top:2px}
 .tm-opts input:checked+span{border-color:var(--tm-btn);background:var(--tm-btn);color:#fff}
 .tm-opts input:checked+span small{color:#fff}
@@ -616,14 +739,14 @@ ol.tm-list{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 <section class="sec" id="temperatur" data-r="a">
   <div class="wrap">
     <span class="tag a">Für alle · Ausschank</span>
-    <h2>Temperatur messen</h2>
+    <h2>Temperatur messen 📝</h2>
     <p>Wir müssen die Temperatur unserer Suppen regelmäßig mit dem Stabthermometer messen und dokumentieren. Trag jede Messung hier ein. Sie landet direkt in unserer Tabelle. Papier nur im Notfall.</p>
     <ol class="steps">
       <li>Stabthermometer in die <b>Mitte</b> der Suppe stecken, nicht an Rand oder Boden. Warten, bis der Wert steht.</li>
       <li><b>Speise</b>, <b>Messpunkt</b> und <b>Temperatur</b> wählen, dann <b>Speichern</b>.</li>
       <li>Wert zu niedrig? Wähle, was du gemacht hast, und miss nach 10 Minuten nach. Thermometer danach abwischen und desinfizieren.</li>
     </ol>
-    <div class="note"><p><b>Wann messen?</b> Jeden Topf nach dem Aufkochen (mindestens 72 °C), im Warmhaltetopf alle 2 Stunden (mindestens 65 °C), die gekühlte Suppe morgens vor dem Aufkochen (höchstens 7 °C). Grenzwerte als Richtwerte, maßgeblich ist die Hygieneschulung.</p></div>
+    <div class="note"><p><b>Wann messen?</b> Jeden Topf beim Aufkochen (mindestens 72 °C), im Warmhaltetopf alle 2 Stunden (mindestens 65 °C), die gekühlte Suppe morgens vor dem Aufkochen (höchstens 7 °C). Grenzwerte als Richtwerte, maßgeblich ist die Hygieneschulung.</p></div>
 
     <div class="tm-head"><h3>Stand jetzt</h3><button type="button" class="tm-sync" id="tm-sync" title="Jetzt speichern und aktualisieren">…</button></div>
     <div class="tm-cards" id="tm-cards"></div>
@@ -633,7 +756,7 @@ ol.tm-list{list-style:none;padding:0;margin:0;display:grid;gap:6px}
       <fieldset><legend>Messpunkt</legend><div class="tm-opts" id="tm-points"></div></fieldset>
       <div class="tm-row">
         <div class="tm-temp"><label for="tm-temp"><b>Temperatur</b></label><input id="tm-temp" inputmode="decimal" enterkeyhint="done" placeholder="z. B. 72"><span class="u">°C</span></div>
-        <div class="tm-by"><label for="tm-by">Name</label><input id="tm-by" maxlength="30" autocapitalize="words" autocomplete="name" placeholder="Vor- und Nachname"></div>
+        <div class="tm-by"><label for="tm-by">Name</label><input id="tm-by" maxlength="30" autocapitalize="words" autocomplete="name" placeholder="Name"></div>
       </div>
       <div class="tm-verdict" id="tm-verdict" role="status" hidden></div>
       <fieldset id="tm-actbox" hidden><legend>Was hast du gemacht?</legend><div class="tm-opts" id="tm-acts"></div></fieldset>
@@ -758,8 +881,9 @@ ol.tm-list{list-style:none;padding:0;margin:0;display:grid;gap:6px}
       <li><span class="n">3</span><div><b>Zutatenübersicht und Allergene – Suppen</b><span>PDF, Entwurf (to be finalized) · <code>Zutaten_u_Allergene_Suppen.pdf</code><br>Zutaten &amp; Allergene</span></div></li>
       <li><span class="n">4</span><div><b>Ergänzungen von Jens</b><span>Stand 8. Dezember 2026<br>Standplatz Hütte F, Link zum Schichtplan (OneDrive), Logo und Wortmarke von Taaktgefühl e.V.</span></div></li>
       <li><span class="n">5</span><div><b>Adventsquiz und Spiel „Suppenküche Aalen“</b><span>Online, Stand 9. Dezember 2026 · <code>jensf16.github.io/TAAktgefuehl-Quiz</code>, <code>jensf16.github.io/TAAktgefuehl-Spiel</code><br>Infos zu Quiz &amp; Spiel</span></div></li>
+      <li><span class="n">6</span><div><b>Suppenrezepte</b><span>Excel, Stand 9. Dezember 2026 · <code>Suppenrezepte.xlsx</code><br>Suppenrezepte (Blätter „Blumenkohl trifft Orient“ und „Pastinake-Bratapfel“)</span></div></li>
     </ol>
-    <p style="font-size:15px;color:var(--mute);margin-top:1.2em">Erwähnt, aber nicht eingearbeitet: die Excel-Dateien „Suppenrezepte“ und „Schichtplan“ (nur verlinkt bzw. verwiesen).</p>
+    <p style="font-size:15px;color:var(--mute);margin-top:1.2em">Erwähnt, aber nicht eingearbeitet: die Excel-Datei „Schichtplan“ (nur verlinkt) sowie Einkaufsliste und Allergentabelle aus „Suppenrezepte“.</p>
   </div>
 </footer>
 </main>
@@ -880,7 +1004,7 @@ hits.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(
     foods: ['Blumenkohl trifft Orient', 'Pastinake Bratapfel'],
     points: [
       { label: 'Warmhaltetopf', hint: 'heiß halten', min: 65, actions: ['Neu aufgekocht', 'Aus dem Verkauf genommen', 'Verworfen', 'Sonstiges'] },
-      { label: 'Nach dem Aufkochen', hint: 'Induktionsplatte', min: 72, actions: ['Weiter erhitzt', 'Sonstiges'] },
+      { label: 'Beim Aufkochen', alias: ['Nach dem Aufkochen'], hint: 'Induktionsplatte', min: 72, actions: ['Weiter erhitzt', 'Sonstiges'] },
       { label: 'Gekühlt', hint: 'Balkon / Anlieferung', max: 7, actions: ['Sofort aufgekocht', 'Nachgekühlt', 'Verworfen', 'Sonstiges'] }
     ]
   };
@@ -897,7 +1021,7 @@ hits.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(
   const ago = ms => { const m = Math.max(0, Math.round(ms / 60000)); if (m < 1) return 'gerade eben'; if (m < 60) return 'vor ' + m + ' min'; const h = Math.floor(m / 60); return 'vor ' + h + ' h' + (m % 60 ? ' ' + (m % 60) + ' min' : ''); };
   const fmtT = v => Number(v).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' °C';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const pointBy = l => C.points.find(p => p.label === l);
+  const pointBy = l => C.points.find(p => p.label === l || (p.alias || []).includes(l));
   const limitText = p => p.min != null ? '≥ ' + p.min + ' °C' : '≤ ' + p.max + ' °C';
   const isOk = (p, t) => p.min != null ? t >= p.min : t <= p.max;
   const isHot = e => { const p = pointBy(e.point); return !!(p && p.min != null); };
@@ -912,7 +1036,7 @@ hits.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(
 
   const radios = (name, list) => list.map(o => {
     const v = typeof o === 'string' ? o : o.label;
-    const sub = typeof o === 'string' ? '' : '<small>' + esc(o.hint) + ' · ' + limitText(o) + '</small>';
+    const sub = typeof o === 'string' ? '' : '<small>' + esc(o.hint) + ' · <em style="font-style:normal;white-space:nowrap">' + limitText(o).replace(/ /g, '\u00a0') + '</em></small>';
     return '<label><input type="radio" name="' + name + '" value="' + esc(v) + '"><span>' + esc(v) + sub + '</span></label>';
   }).join('');
   $('tm-foods').innerHTML = radios('tm-food', C.foods);
@@ -992,7 +1116,7 @@ hits.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(
         else if (!last.ok) {
           const due = last.at + C.recheckMin * 60000;
           cls = 'bad'; badge = now >= due ? 'jetzt nachmessen!' : 'nachmessen um ' + hm(due);
-          if (now >= due) { cls += ' late'; if (!buzzed.has(last.id)) { buzzed.add(last.id); if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } }
+          if (now >= due) { cls += ' late'; if (!buzzed.has(last.id)) { buzzed.add(last.id); if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate([200, 100, 200]); } }
         } else if (open) {
           const due = last.at + C.intervalMin * 60000;
           if (now >= due) { cls = 'due'; badge = 'Messung fällig'; } else { cls = 'ok'; badge = 'ok · nächste um ' + hm(due); }
@@ -1059,6 +1183,55 @@ hits.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(
 
   render(); check(); flush();
   window.TM = { flush, pull, render, check };
+})();
+</script>
+<script>
+/* ===== Suppenrezepte: Mengen nach Portionen umrechnen (wie die Formeln in Suppenrezepte.xlsx) ===== */
+(function () {
+  'use strict';
+  const r6 = x => Math.round(x * 1e6) / 1e6;
+  const step = (x, h) => Math.max(h, Math.round(r6(x / h)) * h);            // =MAX(H,ROUND(ROUND(x/H,6),0)*H)
+  const nf = v => (Math.round(v * 100) / 100).toLocaleString('de-DE', { maximumFractionDigits: 2 });
+  document.querySelectorAll('.rz').forEach(box => {
+    const bp = +box.dataset.p, bml = +box.dataset.ml, pot = +box.dataset.pot, fill = +box.dataset.fill;
+    const inp = box.querySelector('.rz-step input'), info = box.querySelector('.rz-info'), reset = box.querySelector('.rz-reset');
+    function calc() {
+      let p = Math.round(+inp.value);
+      if (!(p >= 1)) return;
+      p = Math.min(p, 400);
+      const fac = (p * bml) / (bp * bml), liters = p * bml / 1000, pots = Math.ceil(r6(liters / (pot * fill)));
+      info.textContent = '≈ ' + nf(liters) + ' L · ' + pots + (pots === 1 ? ' Topf' : ' Töpfe') + ' à ' + pot + ' L';
+      reset.hidden = p === bp;
+      box.querySelectorAll('.rz-pp').forEach(x => { x.textContent = p; });
+      box.querySelectorAll('.rz-list li').forEach(li => {
+        const a = li.querySelector('.rz-amt[data-k]'); if (!a) return;
+        const d = a.dataset, v = a.querySelector('.v');
+        let B, D = null, S = null;
+        if (d.k === 'z') {
+          S = +d.f * fac; B = step(S, +d.h);
+          if (d.g) D = step(+d.g * fac, +d.h);
+        } else {
+          B = step((+d.pf + +d.pt) / 2 * p * +d.i, +d.j);
+          if (+d.pt !== +d.pf) D = step(+d.pt * p * +d.i, +d.j);
+        }
+        v.textContent = nf(B) + (D !== null ? '–' + nf(D) : '');
+        li.querySelectorAll('[data-tpl]').forEach(h => {
+          h.textContent = h.dataset.tpl.replace(/\{([BDS])((?:\/[\d.]+)*)\}/g, (m, k, divs) => {
+            let x = k === 'B' ? B : k === 'D' ? (D === null ? B : D) : S;
+            (divs.match(/[\d.]+/g) || []).forEach(n => { x /= +n; });
+            return String(Math.ceil(r6(x)));
+          }).replace(/\b1 (Brote|Zitronen|Dosen|Äpfel|Zwiebeln)(?=[ ,)]|$)/g, (m, w) => '1 ' + ({ Brote: 'Brot', Zitronen: 'Zitrone', Dosen: 'Dose', 'Äpfel': 'Apfel', Zwiebeln: 'Zwiebel' })[w]);
+        });
+      });
+    }
+    inp.addEventListener('input', calc);
+    inp.addEventListener('change', () => { if (!(+inp.value >= 1)) inp.value = bp; inp.value = Math.min(400, Math.round(+inp.value)); calc(); });
+    box.querySelectorAll('.rz-step button').forEach(b => b.addEventListener('click', () => {
+      inp.value = Math.max(5, Math.min(400, (Math.round(+inp.value) || bp) + +b.dataset.d)); calc();
+    }));
+    reset.addEventListener('click', () => { inp.value = bp; calc(); });
+    calc();
+  });
 })();
 </script>
 </body>
