@@ -1250,5 +1250,41 @@ hits.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(
   });
 })();
 </script>
+<style>
+#upd{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);border:0;border-radius:14px;padding:12px 18px;background:var(--org);color:#2a1a00;font:700 16px "Source Sans 3",sans-serif;box-shadow:0 6px 24px #0006;cursor:pointer}
+#upd[hidden]{display:none}#upd:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+</style>
+<button id="upd" type="button" hidden>🔄 Neue Version verfügbar – tippen zum Aktualisieren</button>
+<script>
+/* ===== Neue Version erkennen: vergleicht das Änderungsdatum dieser Seite mit dem auf dem Server ===== */
+(function () {
+  'use strict';
+  if (!/^https?:$/.test(location.protocol)) return;
+  const btn = document.getElementById('upd');
+  const mine = Date.parse(document.lastModified);
+  const url = location.pathname + location.search;
+  let last = 0;
+  async function check(force) {
+    if (!btn.hidden || (!force && Date.now() - last < 30000)) return;
+    last = Date.now();
+    try {
+      const r = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+      const srv = Date.parse(r.headers.get('last-modified') || '');
+      if (r.ok && srv && mine && srv - mine > 1000) btn.hidden = false;
+    } catch (e) { /* offline: später nochmal */ }
+  }
+  btn.addEventListener('click', async () => {
+    btn.textContent = 'Lade neue Version …';
+    try { await fetch(url, { cache: 'reload' }); } catch (e) {}
+    location.reload();
+  });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
+  addEventListener('pageshow', () => check());
+  addEventListener('focus', () => check());
+  setInterval(() => { if (document.visibilityState === 'visible') check(); }, 600000);
+  setTimeout(() => check(true), 3000);
+  window.TA_checkUpdate = check;
+})();
+</script>
 </body>
 </html>
